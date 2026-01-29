@@ -1,162 +1,210 @@
 @import "tailwindcss";
 
-:root {
-  --background: #0f172a;
-  --foreground: #ffffff;
+@custom-variant dark (&:is(.dark *));
+
+/* Custom Fonts - with fallbacks */
+@font-face {
+  font-family: 'Hyperbole';
+  src: url('/fonts/hyperbole.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bambino';
+  src: url('/fonts/bambino.otf') format('opentype'), local('Inter'), local('Helvetica Neue'), sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Display';
+  src: url('/fonts/display.otf') format('opentype'), local('Inter'), local('Helvetica Neue'), sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-bambino);
   --font-mono: var(--font-geist-mono);
+  --font-hyperbole: 'Hyperbole', sans-serif;
+  --font-bambino: 'Bambino', sans-serif;
+  --font-display: 'Display', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+:root {
+  --radius: 0.75rem;
+  --background: #F5F0E1;
+  --foreground: #3A4A2D;
+  --card: #FFFFFF;
+  --card-foreground: #3A4A2D;
+  --popover: #FFFFFF;
+  --popover-foreground: #3A4A2D;
+  --primary: #6B7B5E;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E8E2D4;
+  --secondary-foreground: #3A4A2D;
+  --muted: #F0EBE0;
+  --muted-foreground: #8B9B7E;
+  --accent: #5A6A4D;
+  --accent-foreground: #FFFFFF;
+  --destructive: #D73027;
+  --border: #D4CDB8;
+  --input: #F0EBE0;
+  --ring: #6B7B5E;
+  --chart-1: #6B7B5E;
+  --chart-2: #8B9B7E;
+  --chart-3: #A5B093;
+  --chart-4: #D73027;
+  --chart-5: #5A6A4D;
+  --sidebar: #F5F0E1;
+  --sidebar-foreground: #3A4A2D;
+  --sidebar-primary: #6B7B5E;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #E8E2D4;
+  --sidebar-accent-foreground: #3A4A2D;
+  --sidebar-border: #D4CDB8;
+  --sidebar-ring: #6B7B5E;
 }
 
-/* Custom styles for Rug Roulette */
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Bambino', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Hyperbole', sans-serif;
   }
 }
 
-@layer components {
-  /* Wallet adapter button customization */
-  .wallet-adapter-button {
-    @apply !bg-gradient-to-r !from-purple-500 !to-blue-500 hover:!from-purple-400 hover:!to-blue-400 !border-none !rounded-xl !font-semibold !text-white !transition-all !duration-200;
-  }
-  
-  .wallet-adapter-button:hover {
-    @apply !scale-105;
-  }
-  
-  .wallet-adapter-button-trigger {
-    @apply !bg-gradient-to-r !from-purple-500 !to-blue-500 hover:!from-purple-400 hover:!to-blue-400;
-  }
-
-  /* Custom scrollbar */
-  .scrollbar-thin {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
-  }
-
-  .scrollbar-thin::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  .scrollbar-thin::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    background-color: rgba(156, 163, 175, 0.5);
-    border-radius: 3px;
-  }
-
-  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(156, 163, 175, 0.7);
-  }
-}
-
+/* Custom Utilities */
 @layer utilities {
-  /* Gradient text */
+  .font-hyperbole {
+    font-family: 'Hyperbole', 'Inter', 'Helvetica Neue', sans-serif;
+  }
+  .font-bambino {
+    font-family: 'Bambino', 'Inter', 'Helvetica Neue', sans-serif;
+  }
+  .font-display {
+    font-family: 'Display', 'Inter', 'Helvetica Neue', sans-serif;
+  }
   .gradient-text {
-    @apply bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-green-600 via-emerald-600 to-green-700 bg-clip-text text-transparent;
   }
-
-  /* Glass morphism effect */
   .glass {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 205, 184, 0.3);
   }
-
-  /* Animation utilities */
-  .animate-pulse-slow {
-    animation: pulse 3s ease-in-out infinite;
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 205, 184, 0.5);
   }
-
-  .animate-bounce-in {
-    animation: bounceIn 0.6s ease-out;
-  }
-
-  .animate-spin-slow {
-    animation: spin 3s linear infinite;
-  }
-}
-
-/* Custom animations */
-@keyframes bounceIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
-  70% {
-    transform: scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
+  .rug-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 240, 225, 0.8) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 205, 184, 0.3);
+    box-shadow: 0 8px 32px rgba(58, 74, 45, 0.1);
   }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+/* Roulette Wheel Animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(34, 197, 94, 0.6); }
 }
 
-/* Dark mode wallet adapter styles */
-.wallet-adapter-modal-wrapper {
-  background: rgba(0, 0, 0, 0.8) !important;
+@keyframes bounce-in {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
 }
 
-.wallet-adapter-modal {
-  background: rgb(15 23 42) !important;
-  border: 1px solid rgb(51 65 85) !important;
+.animate-spin-slow {
+  animation: spin 8s linear infinite;
 }
 
-.wallet-adapter-modal-title {
-  color: white !important;
+.animate-spin-fast {
+  animation: spin 0.5s linear infinite;
 }
 
-.wallet-adapter-modal-button-close {
-  background: rgb(51 65 85) !important;
-  color: white !important;
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
 }
 
-.wallet-adapter-modal-button-close:hover {
-  background: rgb(71 85 105) !important;
+.animate-bounce-in {
+  animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
-.wallet-adapter-modal-list-item {
-  background: rgb(30 41 59) !important;
-  border: 1px solid rgb(51 65 85) !important;
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-.wallet-adapter-modal-list-item:hover {
-  background: rgb(51 65 85) !important;
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
 }
 
-/* Responsive utilities */
-@media (max-width: 640px) {
-  .wallet-adapter-button {
-    @apply !px-4 !py-2 !text-sm;
-  }
+::-webkit-scrollbar-thumb {
+  background: #1a1a24;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2a34;
 }
