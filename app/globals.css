@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f172a;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Custom styles for Rug Roulette */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Wallet adapter button customization */
+  .wallet-adapter-button {
+    @apply !bg-gradient-to-r !from-purple-500 !to-blue-500 hover:!from-purple-400 hover:!to-blue-400 !border-none !rounded-xl !font-semibold !text-white !transition-all !duration-200;
+  }
+  
+  .wallet-adapter-button:hover {
+    @apply !scale-105;
+  }
+  
+  .wallet-adapter-button-trigger {
+    @apply !bg-gradient-to-r !from-purple-500 !to-blue-500 hover:!from-purple-400 hover:!to-blue-400;
+  }
+
+  /* Custom scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.5);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(156, 163, 175, 0.7);
+  }
+}
+
+@layer utilities {
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent;
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Animation utilities */
+  .animate-pulse-slow {
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.6s ease-out;
+  }
+
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+}
+
+/* Custom animations */
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Dark mode wallet adapter styles */
+.wallet-adapter-modal-wrapper {
+  background: rgba(0, 0, 0, 0.8) !important;
+}
+
+.wallet-adapter-modal {
+  background: rgb(15 23 42) !important;
+  border: 1px solid rgb(51 65 85) !important;
+}
+
+.wallet-adapter-modal-title {
+  color: white !important;
+}
+
+.wallet-adapter-modal-button-close {
+  background: rgb(51 65 85) !important;
+  color: white !important;
+}
+
+.wallet-adapter-modal-button-close:hover {
+  background: rgb(71 85 105) !important;
+}
+
+.wallet-adapter-modal-list-item {
+  background: rgb(30 41 59) !important;
+  border: 1px solid rgb(51 65 85) !important;
+}
+
+.wallet-adapter-modal-list-item:hover {
+  background: rgb(51 65 85) !important;
+}
+
+/* Responsive utilities */
+@media (max-width: 640px) {
+  .wallet-adapter-button {
+    @apply !px-4 !py-2 !text-sm;
+  }
+}
